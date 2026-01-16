@@ -47,7 +47,7 @@ public class QueryExpansionService {
         allQueries.add(originalQuery);
         allQueries.addAll(response.questions());
         
-        logger.info("Generated {} queries total", allQueries.size());
+        logger.info("Generated {} queries total: {}", allQueries.size(), allQueries);
         return allQueries;
     }
 }

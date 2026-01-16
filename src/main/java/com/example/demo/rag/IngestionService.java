@@ -43,11 +43,11 @@ public class IngestionService {
         logger.info("Loaded {} documents/pages", documents.size());
 
         // 2. Split/Chunk Documents
-        // Using TokenTextSplitter with specific config learned from reference repo
-        // Size: ~300 chars, Min: 300 chars, Keep Separators
-        TokenTextSplitter splitter = new TokenTextSplitter(300, 300, 10, 5000, true, List.of('.', '?', '!', '\n'));
+        // Increased chunk size to keep tables/comparisons together
+        // Size: 1000 tokens (approx 3000-4000 chars), Overlap: 200
+        TokenTextSplitter splitter = new TokenTextSplitter(1000, 350, 10, 10000, true, List.of('.', '?', '!', '\n'));
         List<Document> chunks = splitter.apply(documents);
-        logger.info("Split into {} chunks", chunks.size());
+        logger.info("Split into {} chunks (resized for context)", chunks.size());
 
         // 3. Store in Vector Database
         vectorStore.add(chunks);
