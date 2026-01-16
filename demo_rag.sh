@@ -9,7 +9,7 @@ echo -e "${BLUE}=== Iniciando Demo Multi-Query RAG Expansion ===${NC}"
 
 # 1. Verificar/Iniciar Base de Datos
 echo -e "\n${BLUE}[1/4] Preparando Base de Datos Vectorial (Reset)...${NC}"
-docker rm -f springai-rag-pgvector || true
+docker rm -f -v springai-rag-pgvector || true
 ./start-postgres.sh
 sleep 5
 
@@ -72,6 +72,6 @@ echo -e "${GREEN}=====================================${NC}"
 # Cleanup
 echo -e "\n${BLUE}Deteniendo aplicación y limpiando recursos...${NC}"
 kill $APP_PID
-echo "Eliminando contenedor de base de datos..."
+echo "Eliminando contenedor y volúmenes de base de datos..."
 docker rm -f -v springai-rag-pgvector || true
 echo "Demo finalizada. Ambiente limpio."
